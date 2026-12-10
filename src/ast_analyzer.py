@@ -132,12 +132,9 @@ def _collect_symbols(tree: ast.Module) -> tuple[set[str], dict[str, Signature], 
 
 
 def analyze_file(path: str, before: str | None, after: str | None) -> FileAnalysis:
-    """比较两个版本 two versions of a Python file and extract semantic changes.
+    """比较两个版本  of a Python file and extract semantic changes.
 
-    Args:
-        path: File path, used for reporting.
-        before: Source text of the old version (None if file is new).
-        after: Source text of the new version (None if file is deleted).
+
     """
     result = FileAnalysis(path=path)
 
