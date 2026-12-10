@@ -1,9 +1,6 @@
 """AST-based semantic analysis of Python source changes.
 
-This is the core differentiator: instead of dumping raw diffs to an LLM,
-we parse Python source with the stdlib `ast` module and extract structured
-semantic facts about what changed. These facts are then injected into the
-prompt so the LLM describes *what the code does*, not just *what lines moved*.
+
 """
 
 from __future__ import annotations
