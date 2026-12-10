@@ -1,0 +1,10 @@
+# Example repo-level configuration. Copy to the root of the repo using the action.
+exclude:
+  - "package-lock.json"
+  - "*.lock"
+  - "**/dist/**"
+  - "**/migrations/**"
+  - "**/*.pb2.py"
+
+diff_budget: 24000
+model: gpt-4o-mini

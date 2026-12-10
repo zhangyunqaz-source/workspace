@@ -1,0 +1,41 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 虚拟环境
+venv/
+env/
+.venv/
+.env/
+pipenv/
+Pipfile.lock
+
+# 依赖
+dist/
+build/
+*.egg-info/
+*.egg
+
+# 环境变量、密钥
+.env
+.env.local
+
+# 日志
+*.log
+
+# 数据文件（按需取舍，如果数据要提交就删掉这行）
+data/
+*.csv
+*.parquet
+*.sqlite
+
+# 本地 IDE
+.idea/
+.vscode/
+*.swp
+
+# 系统文件
+.DS_Store
+Thumbs.db

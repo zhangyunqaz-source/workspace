@@ -1,0 +1,43 @@
+name: "Py PR Describer"
+description: "AST-aware PR descriptions for Python projects — detects breaking changes, never overwrites hand-written text"
+author: "py-pr-describer"
+branding:
+  icon: "file-text"
+  color: "blue"
+
+inputs:
+  github-token:
+    description: "GitHub token with pull-requests:write permission"
+    required: true
+    default: ${{ github.token }}
+  llm-base-url:
+    description: "OpenAI-compatible API base URL (OpenAI, OpenRouter, Ollama, LM Studio...)"
+    required: false
+    default: "https://api.openai.com/v1"
+  llm-api-key:
+    description: "API key for the LLM endpoint"
+    required: true
+  model:
+    description: "Model name to use"
+    required: false
+    default: "gpt-4o-mini"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Install dependencies
+      shell: bash
+      run: pip install -r "${{ github.action_path }}/requirements.txt"
+    - name: Generate description
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_LLM-BASE-URL: ${{ inputs.llm-base-url }}
+        INPUT_LLM-API-KEY: ${{ inputs.llm-api-key }}
+        INPUT_MODEL: ${{ inputs.model }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: python -m src.main
