@@ -1,0 +1,23 @@
+name: PR 描述自动生成
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  describe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: 你的用户名/py-pr-describer@v0.1.0
+        with:
+          llm-api-key: ${{ secrets.LLM_API_KEY }}
+          llm-base-url: https://api.deepseek.com/v1
+          model: deepseek-chat
